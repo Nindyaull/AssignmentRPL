@@ -1,0 +1,94 @@
+openapi: 3.0.3
+info:
+  title: API PengajuanBeasiswa
+  version: 0.1.0
+  description: FR-02 - Formulir pengajuan beasiswa (dapat diisi, kolom wajib ditandai).
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/v1/pengajuan-beasiswa/form:
+    get:
+      summary: Ambil struktur formulir + penanda kolom wajib
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FormDefinition' }
+  /api/v1/pengajuan-beasiswa:
+    post:
+      summary: Kirim formulir pengajuan beasiswa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PengajuanInput' }
+      responses:
+        '201':
+          description: Pengajuan tersimpan
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Pengajuan' }
+        '400': { description: Body bukan JSON valid }
+        '409': { description: Pengajuan duplikat (NIM + jenis beasiswa sama) }
+        '422':
+          description: Validasi gagal (kolom wajib kosong / format salah)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ValidationError' }
+  /api/v1/pengajuan-beasiswa/{id}:
+    get:
+      summary: Detail pengajuan
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Pengajuan' }
+        '404': { description: Tidak ditemukan }
+components:
+  schemas:
+    PengajuanInput:
+      type: object
+      required: [nim, nama, email, prodi, semester, ipk, jenisBeasiswa, alasan]
+      properties:
+        nim: { type: string, pattern: '^\d{8}$', example: '23410100' }
+        nama: { type: string, example: Nindya }
+        email: { type: string, format: email }
+        prodi: { type: string, example: Teknik Informatika }
+        semester: { type: integer, minimum: 1, maximum: 14 }
+        ipk: { type: number, minimum: 0, maximum: 4 }
+        jenisBeasiswa: { type: string, enum: [PPA, KIP-K, Prestasi, Yayasan] }
+        penghasilanOrtu: { type: number, minimum: 0, description: Opsional }
+        alasan: { type: string }
+    Pengajuan:
+      allOf:
+        - $ref: '#/components/schemas/PengajuanInput'
+        - type: object
+          properties:
+            id: { type: string }
+            status: { type: string, example: DIAJUKAN }
+            createdAt: { type: string, format: date-time }
+    ValidationError:
+      type: object
+      properties:
+        message: { type: string, example: Validasi gagal }
+        errors:
+          type: object
+          additionalProperties: { type: string }
+          example: { nim: NIM wajib diisi }
+    FormDefinition:
+      type: object
+      properties:
+        requiredFields: { type: array, items: { type: string } }
+        fields:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              label: { type: string }
+              type: { type: string }
+              required: { type: boolean }
