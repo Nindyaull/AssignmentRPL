@@ -14,4 +14,5 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(SRC, join(OUT, 'src'), { recursive: true });
 copyFileSync('package.json', join(OUT, 'package.json'));
+if (readdirSync('.').includes('public')) cpSync('public', join(OUT, 'public'), { recursive: true });
 console.log(`Build sukses -> ${OUT}/`);

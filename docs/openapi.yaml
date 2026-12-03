@@ -1,20 +1,23 @@
 openapi: 3.0.3
 info:
   title: API PengajuanBeasiswa
-  version: 0.1.0
-  description: FR-02 - Formulir pengajuan beasiswa (dapat diisi, kolom wajib ditandai).
+  version: 0.2.0
+  description: >-
+    FR-02 - Formulir pengajuan beasiswa. Formulir memuat data pribadi,
+    akademik, dan alasan pengajuan. Kolom wajib ditandai pada definisi formulir.
 servers:
   - url: http://localhost:3000
 paths:
   /api/v1/pengajuan-beasiswa/form:
     get:
-      summary: Ambil struktur formulir + penanda kolom wajib
+      summary: Ambil struktur formulir dan penanda kolom wajib
       responses:
         '200':
-          description: OK
+          description: Definisi formulir berhasil diambil
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/FormDefinition' }
+              schema:
+                $ref: '#/components/schemas/FormDefinition'
   /api/v1/pengajuan-beasiswa:
     post:
       summary: Kirim formulir pengajuan beasiswa
@@ -22,73 +25,173 @@ paths:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/PengajuanInput' }
+            schema:
+              $ref: '#/components/schemas/PengajuanInput'
       responses:
         '201':
           description: Pengajuan tersimpan
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Pengajuan' }
-        '400': { description: Body bukan JSON valid }
-        '409': { description: Pengajuan duplikat (NIM + jenis beasiswa sama) }
+              schema:
+                $ref: '#/components/schemas/Pengajuan'
+        '400':
+          description: Body bukan JSON valid
+        '409':
+          description: Pengajuan duplikat berdasarkan NIM dan jenis beasiswa
         '422':
-          description: Validasi gagal (kolom wajib kosong / format salah)
+          description: Validasi gagal karena data wajib kosong atau format tidak sesuai
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/ValidationError' }
+              schema:
+                $ref: '#/components/schemas/ValidationError'
   /api/v1/pengajuan-beasiswa/{id}:
     get:
-      summary: Detail pengajuan
+      summary: Ambil detail pengajuan berdasarkan ID
       parameters:
-        - { name: id, in: path, required: true, schema: { type: string } }
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
       responses:
         '200':
-          description: OK
+          description: Detail pengajuan ditemukan
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Pengajuan' }
-        '404': { description: Tidak ditemukan }
+              schema:
+                $ref: '#/components/schemas/Pengajuan'
+        '404':
+          description: Pengajuan tidak ditemukan
 components:
   schemas:
     PengajuanInput:
       type: object
-      required: [nim, nama, email, prodi, semester, ipk, jenisBeasiswa, alasan]
+      required:
+        - nama
+        - nim
+        - email
+        - telepon
+        - tempatLahir
+        - tanggalLahir
+        - jenisKelamin
+        - nik
+        - alamatDomisili
+        - prodi
+        - semester
+        - ipk
+        - jenisBeasiswa
+        - alasan
       properties:
-        nim: { type: string, pattern: '^\d{8}$', example: '23410100' }
-        nama: { type: string, example: Nindya }
-        email: { type: string, format: email }
-        prodi: { type: string, example: Teknik Informatika }
-        semester: { type: integer, minimum: 1, maximum: 14 }
-        ipk: { type: number, minimum: 0, maximum: 4 }
-        jenisBeasiswa: { type: string, enum: [PPA, KIP-K, Prestasi, Yayasan] }
-        penghasilanOrtu: { type: number, minimum: 0, description: Opsional }
-        alasan: { type: string }
+        nama:
+          type: string
+          maxLength: 100
+          example: Muhammad Rafi Al Fatih
+        nim:
+          type: string
+          pattern: '^\d{8}$'
+          example: '25410706'
+        email:
+          type: string
+          format: email
+          maxLength: 120
+          example: rafi@polinema.ac.id
+        telepon:
+          type: string
+          pattern: '^\+?\d{10,15}$'
+          description: Nomor telepon 10 sampai 15 digit; spasi, tanda kurung, dan tanda hubung dinormalisasi oleh server.
+          example: '081234567890'
+        tempatLahir:
+          type: string
+          maxLength: 100
+          example: Namlea
+        tanggalLahir:
+          type: string
+          format: date
+          description: Tanggal lahir tidak boleh melebihi tanggal hari ini.
+          example: '2005-10-27'
+        jenisKelamin:
+          type: string
+          enum: [Laki-laki, Perempuan]
+        nik:
+          type: string
+          pattern: '^\d{16}$'
+          example: '3507012710050001'
+        alamatDomisili:
+          type: string
+          maxLength: 500
+          example: Jl. Soekarno Hatta, Malang
+        prodi:
+          type: string
+          maxLength: 120
+          example: Sistem Informasi Bisnis
+        semester:
+          type: integer
+          minimum: 1
+          maximum: 14
+        ipk:
+          type: number
+          minimum: 0
+          maximum: 4
+        jenisBeasiswa:
+          type: string
+          enum: [PPA, KIP-K, Prestasi, Yayasan]
+        penghasilanOrtu:
+          type: number
+          minimum: 0
+          description: Opsional, dalam rupiah per bulan.
+        alasan:
+          type: string
+          maxLength: 2000
     Pengajuan:
       allOf:
         - $ref: '#/components/schemas/PengajuanInput'
         - type: object
           properties:
-            id: { type: string }
-            status: { type: string, example: DIAJUKAN }
-            createdAt: { type: string, format: date-time }
+            id:
+              type: string
+            status:
+              type: string
+              example: DIAJUKAN
+            createdAt:
+              type: string
+              format: date-time
     ValidationError:
       type: object
       properties:
-        message: { type: string, example: Validasi gagal }
+        message:
+          type: string
+          example: Validasi gagal
         errors:
           type: object
-          additionalProperties: { type: string }
-          example: { nim: NIM wajib diisi }
+          additionalProperties:
+            type: string
+          example:
+            nim: NIM wajib diisi
     FormDefinition:
       type: object
       properties:
-        requiredFields: { type: array, items: { type: string } }
+        requiredFields:
+          type: array
+          items:
+            type: string
         fields:
           type: array
           items:
             type: object
             properties:
-              name: { type: string }
-              label: { type: string }
-              type: { type: string }
-              required: { type: boolean }
+              name:
+                type: string
+              label:
+                type: string
+              type:
+                type: string
+              required:
+                type: boolean
+              placeholder:
+                type: string
+              hint:
+                type: string
+              options:
+                type: array
+                items:
+                  type: string

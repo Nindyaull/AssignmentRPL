@@ -5,6 +5,12 @@ export default [
   { ignores: ['dist/', 'node_modules/'] },
   js.configs.recommended,
   {
+    files: ['public/**/*.js'],
+    languageOptions: {
+      globals: { ...globals.browser },
+    },
+  },
+  {
     languageOptions: {
       ecmaVersion: 2023,
       sourceType: 'module',

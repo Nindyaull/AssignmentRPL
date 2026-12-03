@@ -10,6 +10,10 @@ const makeService = () =>
 test('service: getForm menandai kolom wajib dengan benar', () => {
   const form = makeService().getForm();
   assert.ok(form.requiredFields.includes('nim'));
+  assert.ok(form.requiredFields.includes('telepon'));
+  assert.ok(form.requiredFields.includes('tanggalLahir'));
+  assert.ok(form.requiredFields.includes('nik'));
+  assert.ok(form.requiredFields.includes('alamatDomisili'));
   assert.ok(form.requiredFields.includes('alasan'));
   assert.ok(!form.requiredFields.includes('penghasilanOrtu'));
   const nim = form.fields.find((f) => f.name === 'nim');

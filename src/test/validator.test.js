@@ -12,7 +12,7 @@ test('validator: input lengkap dan benar dinyatakan valid', () => {
 test('validator: kolom wajib kosong menghasilkan error per kolom', () => {
   const r = validatePengajuan({});
   assert.equal(r.valid, false);
-  for (const f of ['nim', 'nama', 'email', 'prodi', 'semester', 'ipk', 'jenisBeasiswa', 'alasan']) {
+  for (const f of ['nama', 'nim', 'email', 'telepon', 'tempatLahir', 'tanggalLahir', 'jenisKelamin', 'nik', 'alamatDomisili', 'prodi', 'semester', 'ipk', 'jenisBeasiswa', 'alasan']) {
     assert.ok(r.errors[f], `harus ada error untuk ${f}`);
   }
   assert.equal(r.errors.penghasilanOrtu, undefined); // kolom opsional
@@ -40,4 +40,31 @@ test('validator: email dan jenis beasiswa tidak valid ditolak', () => {
   const r = validatePengajuan({ ...validInput(), email: 'bukan-email', jenisBeasiswa: 'XYZ' });
   assert.ok(r.errors.email);
   assert.ok(r.errors.jenisBeasiswa);
+});
+
+
+test('validator: nomor telepon dibersihkan dan harus memiliki 10-15 digit', () => {
+  const valid = validatePengajuan({ ...validInput(), telepon: '+62 (812) 3456-7890' });
+  assert.equal(valid.valid, true);
+  assert.equal(valid.data.telepon, '+6281234567890');
+
+  const invalid = validatePengajuan({ ...validInput(), telepon: '08123' });
+  assert.ok(invalid.errors.telepon);
+});
+
+test('validator: NIK harus tepat 16 digit angka', () => {
+  assert.equal(validatePengajuan({ ...validInput(), nik: '1234567890123456' }).valid, true);
+  assert.ok(validatePengajuan({ ...validInput(), nik: '123456789012345' }).errors.nik);
+  assert.ok(validatePengajuan({ ...validInput(), nik: '123456789012345X' }).errors.nik);
+});
+
+test('validator: tanggal lahir harus valid dan tidak boleh di masa depan', () => {
+  assert.equal(validatePengajuan({ ...validInput(), tanggalLahir: '2005-10-27' }).valid, true);
+  assert.ok(validatePengajuan({ ...validInput(), tanggalLahir: '2026-02-30' }).errors.tanggalLahir);
+  assert.ok(validatePengajuan({ ...validInput(), tanggalLahir: '2099-01-01' }).errors.tanggalLahir);
+});
+
+test('validator: jenis kelamin harus dipilih dari opsi yang tersedia', () => {
+  assert.equal(validatePengajuan({ ...validInput(), jenisKelamin: 'Perempuan' }).valid, true);
+  assert.ok(validatePengajuan({ ...validInput(), jenisKelamin: 'Tidak diketahui' }).errors.jenisKelamin);
 });

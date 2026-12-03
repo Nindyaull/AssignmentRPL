@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7650b8">
+  <meta name="description" content="Portal formulir pengajuan beasiswa mahasiswa.">
+  <title>BeasiswaPro — Pengajuan Beasiswa</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/client.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="beranda">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="BeasiswaPro, beranda">
+        <span class="brand-mark" aria-hidden="true">◇</span>
+        <span>Beasiswa<span class="brand-accent">Pro</span></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#beranda">Beranda</a>
+        <a class="active" href="#pengajuan">Pengajuan</a>
+        <a href="#informasi">Informasi</a>
+        <a href="#alur">Alur</a>
+      </div>
+      <a class="nav-cta" href="#pengajuan">Mulai Pengajuan <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <span class="eyebrow eyebrow-light">PORTAL PENGAJUAN BEASISWA MAHASISWA</span>
+          <h1>Wujudkan Impian<br>Pendidikan <span>Anda</span></h1>
+          <p>Platform pengajuan beasiswa mahasiswa yang membantu Anda melengkapi data, memahami persyaratan, dan mengirim pengajuan dengan lebih mudah.</p>
+          <div class="hero-actions">
+            <a class="button button-white" href="#pengajuan">Ajukan Sekarang <span aria-hidden="true">→</span></a>
+            <a class="button button-outline-light" href="#alur">Pelajari Alur</a>
+          </div>
+          <div class="hero-highlights" aria-label="Keunggulan layanan">
+            <div><strong>Terpandu</strong><span>Langkah pengisian jelas</span></div>
+            <div><strong>Terstruktur</strong><span>Data tersusun rapi</span></div>
+            <div><strong>Transparan</strong><span>Kolom wajib ditandai</span></div>
+          </div>
+        </div>
+        <aside class="preview-card" aria-label="Pratinjau proses pengajuan">
+          <div class="preview-topline"><span class="avatar">BP</span><div><strong>Pengajuan Beasiswa</strong><small>Formulir mahasiswa</small></div><span class="status-pill"><i></i> Siap diisi</span></div>
+          <div class="preview-separator"></div>
+          <div class="preview-row"><span>Data pribadi</span><strong>Lengkapi identitas</strong></div>
+          <div class="preview-row"><span>Data akademik</span><strong>Isi informasi studi</strong></div>
+          <div class="preview-row"><span>Alasan pengajuan</span><strong>Tulis motivasi Anda</strong></div>
+          <div class="preview-progress"><span></span></div>
+          <div class="preview-note"><span class="sparkle">✦</span><span>Formulir bertahap membantu Anda memeriksa data sebelum dikirim.</span></div>
+        </aside>
+      </div>
+      <div class="hero-wave" aria-hidden="true"></div>
+    </section>
+
+    <section class="benefits section" id="informasi">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">PENGALAMAN PENGAJUAN</span>
+          <h2>Mengapa Memilih <span>BeasiswaPro</span>?</h2>
+          <p>Proses pengajuan dirancang agar lebih jelas, terarah, dan mudah diikuti.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit-card">
+            <div class="benefit-icon icon-purple" aria-hidden="true">↯</div>
+            <h3>Quick Start</h3>
+            <p>Isi formulir secara bertahap dengan petunjuk singkat pada setiap bagian.</p>
+            <a href="#pengajuan">Mulai sekarang <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon icon-cyan" aria-hidden="true">⌑</div>
+            <h3>Data Terstruktur</h3>
+            <p>Kolom wajib ditandai dan data diperiksa sebelum pengajuan dikirim.</p>
+            <a href="#pengajuan">Lihat formulir <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon icon-pink" aria-hidden="true">◷</div>
+            <h3>Proses Jelas</h3>
+            <p>Ketahui urutan pengajuan dari pengisian formulir hingga verifikasi.</p>
+            <a href="#alur">Lihat alur <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="application-section section" id="pengajuan">
+      <div class="container application-container">
+        <div class="section-heading application-heading">
+          <span class="eyebrow eyebrow-filled">FR-02 · FORMULIR PENGAJUAN</span>
+          <h2>Formulir Pengajuan <span>Beasiswa</span></h2>
+          <p>Lengkapi data di bawah ini dengan benar. Field bertanda <b>*</b> wajib diisi.</p>
+        </div>
+
+        <div class="form-shell" id="form-shell" aria-live="polite">
+          <div class="stepper-card" id="stepper-card" hidden>
+            <div class="stepper-meta"><strong id="step-count">Langkah 1 dari 3</strong><span id="step-name">Data Pribadi</span></div>
+            <div class="step-progress-track"><span id="step-progress"></span></div>
+            <div class="step-list" id="step-list">
+              <div class="step-item active"><span>1</span><small>Data Pribadi</small></div>
+              <div class="step-item"><span>2</span><small>Akademik</small></div>
+              <div class="step-item"><span>3</span><small>Alasan Pengajuan</small></div>
+            </div>
+          </div>
+
+          <form id="application-form" class="form-card" novalidate>
+            <div class="form-loading" id="form-loading"><span class="loader"></span><p>Menyiapkan formulir...</p></div>
+            <div id="form-content" hidden>
+              <div class="form-card-heading">
+                <span class="heading-number" id="panel-number">1</span>
+                <div><h3 id="panel-title">Data Pribadi Mahasiswa</h3><p id="panel-description">Mulai dengan melengkapi identitas diri Anda.</p></div>
+              </div>
+              <div id="field-panels"></div>
+              <div class="form-alert" id="form-alert" role="alert" hidden></div>
+              <div class="form-actions">
+                <button class="button button-previous" type="button" id="previous-button" hidden>← Sebelumnya</button>
+                <span class="action-spacer"></span>
+                <button class="button button-primary" type="button" id="next-button">Selanjutnya <span aria-hidden="true">→</span></button>
+                <button class="button button-primary" type="submit" id="submit-button" hidden>Kirim Pengajuan <span aria-hidden="true">→</span></button>
+              </div>
+              <p class="privacy-note"><span aria-hidden="true">▣</span> Periksa kembali data Anda sebelum mengirim formulir.</p>
+            </div>
+          </form>
+
+          <section class="success-card" id="success-card" hidden aria-live="polite">
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <span class="eyebrow">PENGAJUAN TERCATAT</span>
+            <h3>Terima kasih, pengajuan Anda berhasil dikirim!</h3>
+            <p id="success-message">Data pengajuan telah diterima oleh sistem.</p>
+            <div class="receipt-id"><span>Nomor pengajuan</span><strong id="receipt-number">—</strong></div>
+            <button class="button button-primary" id="new-application-button" type="button">Buat Pengajuan Baru</button>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section section" id="alur">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">LANGKAH MUDAH</span>
+          <h2>Alur Pengajuan <span>Beasiswa</span></h2>
+          <p>Ikuti empat langkah berikut untuk menyelesaikan proses pengajuan Anda.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process-item"><span class="process-number process-purple">1</span><h3>Persiapkan Data</h3><p>Siapkan identitas dan informasi akademik yang diperlukan.</p></article>
+          <article class="process-item"><span class="process-number process-blue">2</span><h3>Isi Formulir</h3><p>Lengkapi data pribadi, akademik, dan alasan pengajuan.</p></article>
+          <article class="process-item"><span class="process-number process-pink">3</span><h3>Kirim Pengajuan</h3><p>Periksa kembali isian, lalu kirim formulir melalui sistem.</p></article>
+          <article class="process-item"><span class="process-number process-purple">4</span><h3>Tunggu Verifikasi</h3><p>Pantau informasi lanjutan dari pihak pengelola beasiswa.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-cta">
+      <div class="container closing-content">
+        <h2>Siap Mengajukan Beasiswa?</h2>
+        <p>Jangan lewatkan kesempatan untuk mendukung perjalanan pendidikan Anda.</p>
+        <div class="closing-actions"><a class="button button-white" href="#pengajuan">Mulai Pengajuan</a><a class="button button-outline-light" href="#alur">Pelajari Alur</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="kontak">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-about"><a class="brand brand-footer" href="#beranda"><span class="brand-mark" aria-hidden="true">◇</span><span>Beasiswa<span class="brand-accent">Pro</span></span></a><p>Platform formulir pengajuan beasiswa mahasiswa untuk membantu proses pengisian data secara lebih terarah dan terstruktur.</p></div>
+        <div class="footer-column"><h3>PRODUK</h3><a href="#pengajuan">Formulir Pengajuan</a><a href="#informasi">Keunggulan</a><a href="#alur">Alur Pengajuan</a></div>
+        <div class="footer-column"><h3>PENGEMBANG</h3><a href="#informasi">Dokumentasi</a><a href="/api/v1/pengajuan-beasiswa/form">REST API</a><a href="#pengajuan">Formulir FR-02</a></div>
+        <div class="footer-column"><h3>INFORMASI</h3><a href="#kontak">Tentang Sistem</a><a href="#kontak">Kontak</a><a href="#alur">Panduan</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 BeasiswaPro · Implementasi FR-02</span><div><a href="#kontak">Kebijakan Privasi</a><a href="#kontak">Ketentuan Penggunaan</a></div></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,6 +1,13 @@
 import http from 'node:http';
+import { readFile } from 'node:fs/promises';
 
 const BASE = '/api/v1/pengajuan-beasiswa';
+
+const STATIC_FILES = new Map([
+  ['/', { url: new URL('../../public/index.html', import.meta.url), type: 'text/html; charset=utf-8' }],
+  ['/styles.css', { url: new URL('../../public/styles.css', import.meta.url), type: 'text/css; charset=utf-8' }],
+  ['/client.js', { url: new URL('../../public/client.js', import.meta.url), type: 'text/javascript; charset=utf-8' }],
+]);
 
 function sendJson(res, code, body) {
   const payload = JSON.stringify(body);
@@ -32,6 +39,13 @@ export function createApp(service) {
     const { pathname } = new URL(req.url, 'http://localhost');
 
     try {
+      const staticAsset = req.method === 'GET' ? STATIC_FILES.get(pathname) : null;
+      if (staticAsset) {
+        const content = await readFile(staticAsset.url);
+        res.writeHead(200, { 'Content-Type': staticAsset.type, 'Cache-Control': 'no-cache' });
+        return res.end(content);
+      }
+
       if (req.method === 'GET' && pathname === `${BASE}/form`) {
         return sendJson(res, 200, service.getForm());
       }
