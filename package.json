@@ -1,0 +1,19 @@
+{
+  "name": "pengajuan-beasiswa",
+  "version": "0.1.0",
+  "description": "Modul PengajuanBeasiswa - FR-02: Formulir pengajuan beasiswa",
+  "type": "module",
+  "main": "src/main/index.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/main/index.js",
+    "lint": "eslint .",
+    "test": "node --test \"src/test/*.test.js\"",
+    "build": "node scripts/build.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0"
+  }
+}
